@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Sweet Scoops{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About Us</h1>
+        <p>Learn about our passion for crafting the perfect scoop</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-full">
+            <div class="about-story">
+                <h2>Our Story</h2>
+                <p>Sweet Scoops was founded in 2010 by Maria and John Thompson, a couple who shared a dream of bringing artisanal ice cream to their community. What started as a small cart at the local farmers market has grown into a beloved neighborhood destination.</p>
+                
+                <p>Our philosophy is simple: use the best ingredients, make everything fresh, and treat every customer like family. We source our dairy from local farms, our fruits from nearby orchards, and our chocolate from sustainable producers around the world.</p>
+                
+                <p>Every flavor we create tells a story. From our classic vanilla bean, made with real Madagascar vanilla, to our seasonal specials inspired by local harvests, we pour love and creativity into every batch.</p>
+            </div>
+            
+            <div class="about-image-full">
+                <img src="{{ url_for('static', filename='images/shop-interior.jpeg') }}" alt="Inside Sweet Scoops">
+            </div>
+        </div>
+        
+        <div class="values-section">
+            <h2>What We Stand For</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="value-icon">🥄</span>
+                    <h3>Quality First</h3>
+                    <p>We never compromise on ingredients. Every component is carefully selected for the best taste and texture.</p>
+                </div>
+                
+                <div class="value-card">
+                    <span class="value-icon">🌍</span>
+                    <h3>Sustainability</h3>
+                    <p>From eco-friendly packaging to supporting local farmers, we're committed to protecting our planet.</p>
+                </div>
+                
+                <div class="value-card">
+                    <span class="value-icon">❤️</span>
+                    <h3>Community</h3>
+                    <p>We're proud to be part of this neighborhood and give back through local events and partnerships.</p>
+                </div>
+                
+                <div class="value-card">
+                    <span class="value-icon">✨</span>
+                    <h3>Innovation</h3>
+                    <p>We're always experimenting with new flavors and techniques to surprise and delight our customers.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="team-section">
+            <h2>Awards & Recognition</h2>
+            <div class="awards-list">
+                <div class="award">
+                    <span class="award-year">2024</span>
+                    <span class="award-title">Best Ice Cream Shop - City Magazine</span>
+                </div>
+                <div class="award">
+                    <span class="award-year">2023</span>
+                    <span class="award-title">Community Favorite - Local Business Awards</span>
+                </div>
+                <div class="award">
+                    <span class="award-year">2022</span>
+                    <span class="award-title">Excellence in Sustainability - Green Business Council</span>
+                </div>
+                <div class="award">
+                    <span class="award-year">2020</span>
+                    <span class="award-title">Best New Flavor Innovation - Ice Cream Expo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Flavors - Sweet Scoops{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Flavors</h1>
+        <p>Explore our delicious selection of handcrafted ice cream</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="flavors-grid flavors-page">
+            {% for flavor in flavors %}
+            <div class="flavor-card flavor-card-large">
+                <div class="flavor-image">
+                    <img src="{{ url_for('static', filename='images/' + flavor.image) }}" alt="{{ flavor.name }}">
+                </div>
+                <div class="flavor-info">
+                    <h3>{{ flavor.name }}</h3>
+                    <p>{{ flavor.description }}</p>
+                    <div class="flavor-footer">
+                        <span class="price">${{ '%.2f' % flavor.price }}</span>
+                        <span class="badge">Popular</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="info-box">
+            <h3>Seasonal Specials</h3>
+            <p>We rotate seasonal flavors throughout the year! Ask our staff about this month's special creations.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

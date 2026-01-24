@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Sweet Scoops - Artisanal Ice Cream Shop{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Handcrafted Ice Cream Made with Love</h1>
+        <p>Experience the finest artisanal flavors crafted from locally sourced ingredients. Every scoop is a moment of pure joy.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('flavors') }}" class="btn btn-primary">View Our Flavors</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-secondary">Visit Us</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/hero-ice-cream.jpeg') }}" alt="Delicious ice cream cone">
+    </div>
+</section>
+
+<!-- Featured Flavors Section -->
+<section class="section flavors-preview">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Signature Flavors</h2>
+            <p>Discover our most beloved creations, each made fresh daily</p>
+        </div>
+        
+        <div class="flavors-grid">
+            {% for flavor in flavors %}
+            <div class="flavor-card">
+                <div class="flavor-image">
+                    <img src="{{ url_for('static', filename='images/' + flavor.image) }}" alt="{{ flavor.name }}">
+                </div>
+                <div class="flavor-info">
+                    <h3>{{ flavor.name }}</h3>
+                    <p>{{ flavor.description }}</p>
+                    <span class="price">${{ '%.2f' % flavor.price }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="section-cta">
+            <a href="{{ url_for('flavors') }}" class="btn btn-primary">See All Flavors</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview Section -->
+<section class="section about-preview">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/shop-interior.jpeg') }}" alt="Our ice cream shop">
+            </div>
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>Since 2010, Sweet Scoops has been serving the community with handcrafted ice cream made from the finest ingredients. Our passion for quality and creativity drives us to create unique flavors that bring joy to every customer.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🥄</span>
+                        <div>
+                            <h4>Handcrafted Daily</h4>
+                            <p>Every batch made fresh</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌿</span>
+                        <div>
+                            <h4>Fresh Ingredients</h4>
+                            <p>Locally sourced products</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏆</span>
+                        <div>
+                            <h4>Award Winning</h4>
+                            <p>Best ice cream since 2015</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{{ url_for('about') }}" class="btn btn-secondary">Learn More About Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready for a Sweet Treat?</h2>
+            <p>Visit us today and discover why we're the neighborhood's favorite ice cream shop!</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Find Our Location</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
